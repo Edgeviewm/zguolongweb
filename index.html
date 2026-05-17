@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>个人主页 · 单页展示</title>
+    <meta name="description" content="一个包含个人展示、照片轮播、AI 对话和社交链接的单页面主页。" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="nav">
+      <div class="container nav-inner">
+        <a class="brand" href="#top">
+          <span class="brand-mark">A</span>
+          <span>张国龙 · Personal Home</span>
+        </a>
+        <nav class="nav-links" aria-label="页面导航">
+          <a href="#home" class="active">首页</a>
+          <a href="#photos">照片</a>
+          <a href="#chat">对话</a>
+          <a href="#social">社交媒体</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section id="home" class="hero anchor">
+        <div class="container hero-grid">
+          <div class="panel hero-copy">
+            <div class="eyebrow">现代化个人主页 · 单页面应用</div>
+            <h1>你好，我是 张国龙</h1>
+            <p class="lead">
+              这里记录我的照片、社交账号，以及一个可以与你交流的 AI 助手。你可以浏览我的个人风格，也可以直接和主页中的 AI 聊天，了解更多关于我的内容。
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#chat">与我的 AI 对话</a>
+              <a class="btn btn-secondary" href="#photos">查看照片轮播</a>
+            </div>
+          </div>
+          <div class="panel hero-card" aria-label="主视觉照片">
+            <div class="hero-badge">
+              <strong>个人风格展示</strong>
+              <span>简洁 · 高级 · 科技感 · 轻量留白</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="photos" class="anchor">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2>照片轮播</h2>
+              <p>自动轮播、手动切换、支持缩略图和移动端浏览。</p>
+            </div>
+          </div>
+          <div class="carousel-shell">
+            <div class="panel carousel-main" id="carouselMain">
+              <div class="carousel-track" id="carouselTrack"></div>
+            </div>
+            <div class="carousel-side">
+              <div class="carousel-controls">
+                <button class="icon-btn" id="prevPhoto" aria-label="上一张照片">‹</button>
+                <button class="icon-btn" id="nextPhoto" aria-label="下一张照片">›</button>
+              </div>
+              <div id="thumbList"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="chat" class="anchor">
+        <div class="container chat-shell">
+          <div class="panel chat-panel">
+            <div class="chat-header">
+              <h2>和我的 AI 聊聊</h2>
+              <p>你可以问我关于我、作品、经历、兴趣的任何问题。这个界面采用类似 OpenAI 的对话布局。</p>
+            </div>
+            <div class="quick-asks" id="quickAsks"></div>
+            <div class="chat-window">
+              <div class="messages" id="messages" aria-live="polite"></div>
+              <form class="composer" id="composer">
+                <input id="messageInput" type="text" placeholder="输入你的问题，按回车发送…" autocomplete="off" />
+                <button class="btn btn-primary" type="submit">发送</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="social" class="anchor">
+        <div class="container footer-grid">
+          <div>
+            <div class="section-header">
+              <div>
+                <h2>社交媒体</h2>
+                <p>点击即可跳转到你的外部账号。</p>
+              </div>
+            </div>
+            <div class="social-grid" id="socialGrid"></div>
+          </div>
+          <div class="footer-note">
+            <span>感谢你的访问，欢迎通过社交媒体联系我。</span>
+            <span>© 2026 XXX</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
